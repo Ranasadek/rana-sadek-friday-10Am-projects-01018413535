@@ -4,7 +4,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import CategoryItem from '@/components/CategoryItem';
 import ProductCard from '@/components/ProductCard';
 import { useCartState, Product } from '@/hooks/useCartState';
-// تأكدي أن هذا الملف يحتوي على الدالة isInWishlist
 import { useWishlistState } from '@/hooks/useWishlistState'; 
 
 // **1. بيانات المنتجات (Products)**
@@ -34,9 +33,9 @@ const products: Product[] = [
 // **2. بيانات التصنيفات (Categories)**
 const categories = [
     { id: 1, name: 'Music', imageUrl: '/images/music.jpeg' },
-    { id: 2, name: 'Men\'s Fashion', imageUrl: '/images/Men.jpeg' },
-    { id: 3, name: 'Women\'s Fashion', imageUrl: '/images/Women.jpeg' },
-    { id: 4, name: 'Baby & Toys', imageUrl: '/images/Baby & Toys.png' },
+    { id: 2, name: 'Men&apos;s Fashion', imageUrl: '/images/Men.jpeg' },
+    { id: 3, name: 'Women&apos;s Fashion', imageUrl: '/images/Women.jpeg' },
+    { id: 4, name: 'Baby &amp; Toys', imageUrl: '/images/Baby & Toys.png' },
     { id: 5, name: 'SuperMarket', imageUrl: '/images/SuperMarket.png' },
     { id: 6, name: 'Home', imageUrl: '/images/Home.png' },
 ];
@@ -107,14 +106,13 @@ const ProductSection: React.FC<ProductSectionProps> = ({ title, showCategories =
                     <ProductCard
                         key={product.id}
                         product={product}
-                        // تم حذف الخاصية `isInWishlist` من هنا
                     />
                 ))}
             </div>
             
             {filteredProducts.length === 0 && searchTerm && (
                 <div style={{ textAlign: 'center', padding: '50px', color: '#777', fontSize: '1.2rem' }}>
-                    عذراً، لا توجد منتجات مطابقة لـ "{searchTerm}"
+                    عذراً، لا توجد منتجات مطابقة لـ &quot;{searchTerm}&quot;
                 </div>
             )}
         </div>
